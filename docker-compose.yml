@@ -1,0 +1,27 @@
+services:
+  php:
+    image: php:8.3-fpm
+    container_name: php-container
+    ports:
+      - "8000:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      PHP_ERROR_REPORTING: 'E_ALL'
+      PHP_DISPLAY_ERRORS: '1'
+    command: sh -c "docker-php-ext-install pdo_mysql && php -S 0.0.0.0:80 -t /var/www/html"
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-container
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bookstore
+      MYSQL_USER: dbuser
+      MYSQL_PASSWORD: dbpass
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf
+volumes:
+  mysql_data:
